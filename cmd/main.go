@@ -12,7 +12,6 @@ func main() {
 	if err != nil {
 		return
 	}
-
 	proxy, err := proxy.NewProxy(provider_map)
 
 	if err != nil {
@@ -26,6 +25,8 @@ func main() {
 		WriteTimeout:   10 * time.Second,
 		MaxHeaderBytes: 1 << 20,
 	}
+
+	// log.Printf("proxy listening on %s -> forwarding to %s", *addr, upstreamURL)
 
 	log.Fatal(s.ListenAndServe())
 }

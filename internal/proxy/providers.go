@@ -11,7 +11,7 @@ func NewProviderMap() (map[string]*url.URL, error) {
 		"gemini-vertex":  "https://aiplatform.googleapis.com", // Global / Vertex Express Mode
 		"openai":         "https://api.openai.com",
 		"anthropic":      "https://api.anthropic.com",
-		"mock":           "http://localhost:9000", // dummy llm provider
+		"mock":           "http://localhost:8081", // dummy llm provider
 	}
 
 	providers := make(map[string]*url.URL, len(rawProviders))

@@ -1,2 +1,3 @@
 guides/
 assets/
+cmd/mock-llm/mock.go
