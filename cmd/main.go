@@ -1,6 +1,7 @@
 package main
 
 import (
+	"llm-inference-proxy-cache/internal/cache"
 	"llm-inference-proxy-cache/internal/proxy"
 	"log"
 	"net/http"
@@ -12,7 +13,8 @@ func main() {
 	if err != nil {
 		return
 	}
-	proxy, err := proxy.NewProxy(provider_map)
+	transport := http.DefaultTransport.(*http.Transport).Clone()
+	proxy, err := proxy.NewCachingProxy(provider_map, transport, cache.NewMemoryCache())
 
 	if err != nil {
 		// fmt.Errorf("Error creating reverse proxy upon entry: %w", err)
